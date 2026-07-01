@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин Телефонов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <h1>SmartSpace</h1>
+            <div class="nav-actions">
+                <nav>
+                    <a href="#">Каталог</a>
+                </nav>
+                <button id="open-admin-btn" class="admin-btn">+ Добавить товар</button>
+            </div>
+        </div>
+    </header>
+
+    
+        
+            <main>
+                <main>
+                    <h2>Каталог техники</h2>
+                    
+                    <div class="filters-panel">
+                        <div class="filter-group-item search-field">
+                            <label for="search-input">Поиск</label>
+                            <input type="text" id="search-input" placeholder="Название...">
+                        </div>
+                        
+                        <div class="filter-group-item price-fields">
+                            <label>Цена ($)</label>
+                            <div class="inputs-row">
+                                <input type="number" id="price-min" placeholder="От" min="0">
+                                <input type="number" id="price-max" placeholder="До" min="0">
+                            </div>
+                        </div>
+                
+                        <div class="filter-group-item">
+                            <label for="filter-brand">Модель/Бренд</label>
+                            <select id="filter-brand">
+                                <option value="all">Все бренды</option>
+                                <option value="iphone">iPhone</option>
+                                <option value="samsung">Samsung</option>
+                                <option value="redmi">Redmi</option>
+                                <option value="laptop">Ноутбуки</option>
+                            </select>
+                        </div>
+                
+                        <div class="filter-group-item">
+                            <label for="filter-color">Цвет</label>
+                            <select id="filter-color">
+                                <option value="all">Любой цвет</option>
+                                <option value="Titanium">Титан (Titanium)</option>
+                                <option value="Black">Черный (Black)</option>
+                                <option value="Silver">Серебристый (Silver)</option>
+                                <option value="Green">Зеленый (Green)</option>
+                                <option value="Space Gray">Серый космос</option>
+                            </select>
+                        </div>
+                
+                        <div class="filter-group-item">
+                            <label for="filter-storage">Память</label>
+                            <select id="filter-storage">
+                                <option value="all">Любой объем</option>
+                                <option value="128GB">128 GB</option>
+                                <option value="256GB">256 GB</option>
+                                <option value="512GB">512 GB</option>
+                                <option value="1TB">1 TB</option>
+                            </select>
+                        </div>
+                
+                        <div class="filter-group-item">
+                            <label for="filter-delivery">Срок доставки</label>
+                            <select id="filter-delivery">
+                                <option value="all">Любой срок</option>
+                                <option value="1">До 1 дня</option>
+                                <option value="3">До 3 дней</option>
+                                <option value="5">До 5 дней</option>
+                            </select>
+                        </div>
+                
+                        <div class="filter-group-item btn-field">
+                            <button id="search-submit-btn" class="search-main-btn">Найти</button>
+                        </div>
+                    </div>
+                
+                    <div id="phone-container" class="phone-grid"></div>
+                </main>
+            </main>
+            
+
+        </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <p id="modal-title">Название телефона</p>
+                <button id="modal-close" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-container">
+            <div class="modal-header">
+                <p>Добавление нового телефона</p>
+                <button id="admin-modal-close" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="add-phone-form">
+                    <div class="form-group">
+                        <label for="phone-name">Название смартфона</label>
+                        <input type="text" id="phone-name" required placeholder="Например: iPhone 17 Pro">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone-image">Ссылка на изображение (URL)</label>
+                        <input type="url" id="phone-image" required placeholder="https://example.com/image.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone-price">Цена ($)</label>
+                        <input type="number" id="phone-price" required min="1" placeholder="999">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone-desc">Описание и характеристики</label>
+                        <textarea id="phone-desc" rows="3" required placeholder="Процессор, аккумулятор, камера..."></textarea>
+                    </div>
+                    <button type="submit" class="form-submit-btn">Сохранить и опубликовать</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
